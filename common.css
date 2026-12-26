@@ -60,13 +60,13 @@ h1 {
 /* only animate w/out reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   /* See <https://stackoverflow.com/questions/54702124/rainbow-text-animation-using-only-css> */
-  h1:hover {
+  .🏳️‍⚧️:hover {
     background: var(--gradient-trans);
     background-clip: text;
     color: transparent;
 
     animation: slide 1s linear infinite;
-    --background-size: calc(12ch * 1);
+    --background-size: calc(12ch);
     background-size: var(--background-size);
   }
 }
