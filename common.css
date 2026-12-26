@@ -30,6 +30,19 @@ nav {
     blue,
     purple
   );
+  /* Don't include final blue b/c it's repeating so then blue is too big */
+  /* The colors are too indistinct if it's blended together, so make lines */
+  --gradient-trans: repeating-linear-gradient(
+    to right,
+    lightblue 0%,
+    lightblue 25%,
+    pink 25%,
+    pink 50%,
+    white 50%,
+    white 75%,
+    pink 75%,
+    pink 100%
+  );
   --gradient-enby: repeating-linear-gradient(
     to right,
     yellow,
@@ -48,18 +61,19 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   /* See <https://stackoverflow.com/questions/54702124/rainbow-text-animation-using-only-css> */
   h1:hover {
-    background: var(--gradient-enby);
+    background: var(--gradient-trans);
     background-clip: text;
     color: transparent;
 
     animation: slide 1s linear infinite;
-    background-size: calc(12em * 4);
+    --background-size: calc(12ch * 1);
+    background-size: var(--background-size);
   }
 }
 
 @keyframes slide {
   from {
-    background-position: calc(12em * 4);
+    background-position: var(--background-size);
   }
   to {
     background-position: 0;
