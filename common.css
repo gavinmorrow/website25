@@ -4,12 +4,45 @@
 }
 
 body {
-  background-color: var(--color-primary);
   color: var(--color-text);
 
   max-width: 42em;
   padding: 0 1em;
   margin: auto;
+}
+
+/* Patterened background */
+/* Copied from <https://www.magicpattern.design/tools/css-backgrounds> (2026-12-26) */
+html {
+  background-color: var(--color-primary);
+}
+body::before {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  content: "";
+
+  --color-1: var(--color-primary);
+  --color-2: oklch(from var(--color-primary) calc(l * 97%) c h);
+  opacity: 0.8;
+  background-image:
+    radial-gradient(25% 25% at 25% 25%, var(--color-2) 99%, transparent 101%),
+    radial-gradient(25% 25% at 25% 25%, var(--color-2) 99%, transparent 101%),
+    radial-gradient(50% 50%, var(--color-1) 98%, transparent),
+    repeating-conic-gradient(var(--color-1) 0 25%, var(--color-2) 0 50%);
+  background-position:
+    50px 50px,
+    0 0,
+    0 0,
+    25px 0;
+  background-size:
+    100px 100px,
+    100px 100px,
+    50px 50px,
+    100px 50px;
 }
 
 nav {
