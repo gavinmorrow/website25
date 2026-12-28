@@ -90,17 +90,22 @@ h1 {
   margin-bottom: 0;
 }
 
+.🏳️‍⚧️:hover {
+  background: var(--gradient-trans);
+  background-clip: text;
+  color: transparent;
+
+  --background-size: 100%;
+  background-size: var(--background-size);
+}
 /* only animate w/out reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   /* See <https://stackoverflow.com/questions/54702124/rainbow-text-animation-using-only-css> */
   .🏳️‍⚧️:hover {
-    background: var(--gradient-trans);
-    background-clip: text;
-    color: transparent;
-
+    /* The animation doesn't work when the background size is equal to the
+     * container size (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-position#regarding_percentages) */
+    --background-size: 12ch;
     animation: slide 1s linear infinite;
-    --background-size: calc(12ch);
-    background-size: var(--background-size);
   }
 }
 
@@ -109,7 +114,7 @@ h1 {
     background-position: var(--background-size);
   }
   to {
-    background-position: 0;
+    background-position: 0%;
   }
 }
 
